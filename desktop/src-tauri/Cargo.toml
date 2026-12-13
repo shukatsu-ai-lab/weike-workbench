@@ -1,0 +1,50 @@
+[package]
+name = "weike-workbench"
+version = "3.1.6"
+description = "微客AI 自媒体全能工作台 (Tauri 2 shell + Python render worker)"
+authors = ["WeikeAI"]
+edition = "2021"
+rust-version = "1.77"
+
+[lib]
+name = "weike_workbench_lib"
+crate-type = ["staticlib", "rlib"]
+
+# 裸 cargo build 默认按包名产出 weike-workbench.exe，与安装器/快捷方式期望的
+# WeikeWorkbench.exe 不符（tauri build 会按 productName 改名，但出包脚本走的是
+# cargo build --release + 手工拷贝）。显式固定 bin 名，两条路径产物一致。
+[[bin]]
+name = "WeikeWorkbench"
+path = "src/main.rs"
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = ["tray-icon", "protocol-asset"] }
+tauri-plugin-dialog = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+# 与本机 WechatAIBot-Rust 已验证版本对齐（离线缓存命中）
+reqwest = { version = "0.12", features = ["json", "blocking"] }
+rusqlite = { version = "0.31", features = ["bundled"] }
+ed25519-dalek = "2"
+sha2 = "0.10"
+base64 = "0.22"
+# 只启用 deflate（flate2 rust_backend），禁掉 bzip2/lzma/zstd/aes 等缓存缺失的可选依赖
+zip = { version = "9.3", default-features = false, features = ["deflate-flate2"] }
+flate2 = "1"
+cpal = "0.15"
+uuid = { version = "1", features = ["v4"] }
+dirs = "6"
+chrono = "0.4"
+winreg = "0.56"
+windows = { version = "0.58", features = [
+  "Win32_Foundation", "Win32_Storage_FileSystem", "Win32_System_IO",
+  "Win32_System_WindowsProgramming", "Win32_Security", "Win32_Media_Audio",
+  "Win32_UI_WindowsAndMessaging", "Win32_System_Threading",
+] }
+
+[features]
+default = ["custom-protocol"]
+custom-protocol = ["tauri/custom-protocol"]

@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>微客AI · 自媒体全能工作台</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <!-- ── 顶栏 56px ── -->
+  <header>
+    <div class="brand"><svg class="ic lg" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="M8 4v16M2 9h6M2 15h6"/></svg>微客AI · <em>全能工作台</em></div>
+    <span class="projName" id="projName">未命名项目</span>
+    <span class="chip" data-tip="机器码尾号">机器码尾号 <span id="tail">…</span></span>
+    <span class="chip click" id="acctChip" onclick="App.showAccount()"><svg class="ic sm" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 4-6 8-6s8 2 8 6"/></svg><span id="acctChipTxt">未登录</span></span>
+    <div class="spacer"></div>
+    <span class="chip click bell" onclick="App.showNotifications()" data-tip="消息中心"><svg class="ic sm" viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg><span class="badge" id="notifBadge" style="display:none">0</span></span>
+    <span class="chip click" onclick="App.showBilling()" data-tip="积分账单"><svg class="ic sm" viewBox="0 0 24 24"><path d="M6 2h12v20l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg>账单</span>
+    <span class="chip ver" id="verChip">v3.1.5</span>
+    <span class="chip click" onclick="App.showBuy()" data-tip="余额 · 点击充值">余额 <b id="credits">…</b> 秒</span>
+    <button class="ghost" onclick="App.showSettings()" data-tip="输出目录 / 默认音色 / 默认形象"><svg class="ic sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.6 1.6 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.6 1.6 0 0 0-1.8-.3 1.6 1.6 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.6 1.6 0 0 0-1-1.5 1.6 1.6 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.6 1.6 0 0 0 .3-1.8 1.6 1.6 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.6 1.6 0 0 0 1.5-1 1.6 1.6 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.6 1.6 0 0 0 1.8.3h0a1.6 1.6 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.6 1.6 0 0 0 1 1.5h0a1.6 1.6 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.6 1.6 0 0 0-.3 1.8v0a1.6 1.6 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.6 1.6 0 0 0-1.5 1z"/></svg>设置</button>
+    <button class="ghost" id="btnUpdate" onclick="App.checkUpdate()">检查更新</button>
+  </header>
+
+  <div id="main">
+    <!-- ── 左导航 200px ── -->
+    <nav id="nav">
+      <div class="navSec">出片流程</div>
+      <div class="navItem" data-p="p0"><span class="no">1</span><svg class="ic" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>定位选题</div>
+      <div class="navItem" data-p="p1"><span class="no">2</span><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>模式风格</div>
+      <div class="navItem" data-p="p2"><span class="no">3</span><svg class="ic" viewBox="0 0 24 24"><path d="M4 5h16M4 12h10M4 19h13"/><path d="M19 16l2 2-2 2"/></svg>AI 文案</div>
+      <div class="navItem" data-p="p3"><span class="no">4</span><svg class="ic" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/><circle cx="9" cy="6" r="2"/><circle cx="15" cy="12" r="2"/><circle cx="7" cy="18" r="2"/></svg>参数素材</div>
+      <div class="navItem" data-p="p4"><span class="no">5</span><svg class="ic" viewBox="0 0 24 24"><polygon points="6 3 20 12 6 21 6 3"/></svg>生成交付</div>
+      <div class="navDiv"></div>
+      <div class="navSec">资源</div>
+      <div class="navItem" onclick="App.showHistory()"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>草稿 / 历史</div>
+      <div class="navItem" onclick="App.showSamples()"><svg class="ic" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 15l5-5 4 4 3-3 8 8"/></svg>样片墙</div>
+      <div class="navItem" onclick="App.showCopyLib()"><svg class="ic" viewBox="0 0 24 24"><path d="M4 4h11l5 5v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1z"/><path d="M14 4v5h5M8 13h8M8 17h5"/></svg>文案库</div>
+      <div class="navItem" onclick="App.showFavorites()"><svg class="ic" viewBox="0 0 24 24"><path d="M12 3l2.7 5.5 6 .9-4.3 4.2 1 6-5.4-2.8-5.4 2.8 1-6L3.3 9.4l6-.9z"/></svg>收藏夹</div>
+      <div class="navItem" onclick="App.showReferral()"><svg class="ic" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2 20c0-3.5 3-5 7-5s7 1.5 7 5"/><path d="M17 8h5M19.5 5.5v5"/></svg>邀请有礼</div>
+      <div class="navItem" onclick="App.showTeam()"><svg class="ic" viewBox="0 0 24 24"><circle cx="8" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M2 20c0-3 2.5-4.5 6-4.5s6 1.5 6 4.5"/><path d="M14 20c0-2.5 1.5-3.8 4-3.8s4 1.3 4 3.8"/></svg>团队</div>
+      <div class="navDiv"></div>
+      <div class="navItem" onclick="App.showPron()"><svg class="ic" viewBox="0 0 24 24"><path d="M12 2a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>读音纠偏</div>
+      <div class="navItem" onclick="App.diag()"><svg class="ic" viewBox="0 0 24 24"><path d="M12 3v12M8 11l4 4 4-4"/><path d="M4 19h16"/></svg>导出诊断</div>
+    </nav>
+
+    <!-- ── 中间流程（最大宽 900）── -->
+    <div id="content"><div id="contentInner">
+      <!-- 批2A：中断任务恢复横幅 -->
+      <div id="resumeBar" style="display:none"></div>
+
+      <!-- ① 定位选题（新，可跳过） -->
+      <div class="panel" id="p0">
+        <h2>第一步 · 定位与选题<span class="sub">想不清拍什么？先定位，再拿选题（可跳过）</span></h2>
+        <p class="hint">选你的行业，AI 出一张「账号定位卡」+ 一批爆款选题。定位卡帮你确定受众/人设/差异化/内容支柱；选题可直接拿去写文案。免费、不扣秒。</p>
+        <div class="topicRow">
+          <select id="posIndustry" style="flex:0 0 180px">
+            <option value="">选择行业…</option>
+            <option>餐饮门店</option><option>美业丽人</option><option>教培知识</option>
+            <option>电商带货</option><option>房产家居</option><option>汽车服务</option>
+            <option>健身运动</option><option>母婴亲子</option><option>本地生活</option>
+            <option>企业服务</option><option>三农</option><option>其它</option>
+          </select>
+          <input id="posNote" placeholder="补充（选填）：一句话介绍店铺/产品">
+          <button id="btnPosition" onclick="App.genPosition()"><svg class="ic sm" viewBox="0 0 24 24"><path d="M12 2l2.4 6.9L21 11l-6.6 2.1L12 20l-2.4-6.9L3 11l6.6-2.1z"/></svg>生成定位卡</button>
+        </div>
+        <div id="posCard" style="display:none">
+          <div class="posGrid">
+            <div class="posCell"><div class="pLbl">目标受众</div><div class="pVal" id="posAudience">—</div></div>
+            <div class="posCell"><div class="pLbl">人设</div><div class="pVal" id="posPersona">—</div></div>
+            <div class="posCell"><div class="pLbl">差异化</div><div class="pVal" id="posDiff">—</div></div>
+            <div class="posCell"><div class="pLbl">内容支柱</div><div class="pVal" id="posPillars">—</div></div>
+          </div>
+          <div style="margin-top:var(--space-4);display:flex;gap:var(--space-2);align-items:center">
+            <button class="ghost" onclick="App.genTopics()"><svg class="ic sm" viewBox="0 0 24 24"><path d="M12 2l2.4 6.9L21 11l-6.6 2.1L12 20l-2.4-6.9L3 11l6.6-2.1z"/></svg>生成选题</button>
+            <span class="hint" style="margin:0">点「生成选题」拿一批可直接拍的题目</span>
+          </div>
+        </div>
+        <div id="topicsBox" style="margin-top:var(--space-4)"></div>
+        <div style="margin-top:var(--space-5);text-align:right">
+          <button class="ghost" onclick="App.goto('p1')">跳过，直接选模式 →</button>
+        </div>
+      </div>
+
+      <!-- ② 模式与风格 -->
+      <div class="panel" id="p1">
+        <h2>第二步 · 选模式与风格</h2>
+        <p class="hint">五种模式都自动配音、配乐、上字幕、出封面，成片直接可传抖音 / B站 / 视频号。选好模式后再挑一个视觉风格，右侧预览栏实时出图（预览不扣费）。</p>
+        <div class="modes">
+          <div class="mode" data-m="graphic" onclick="App.pickMode('graphic')">
+            <div class="ico"><svg class="ic lg" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg></div><h3>纯图文视频</h3>
+            <p>一句话生成图文口播：电影感画面 + 大字报 + 配音配乐，最适合知识 / 资讯日更。</p>
+            <span class="price">1 秒成片 = 0.2 秒余额</span>
+          </div>
+          <div class="mode" data-m="avatar" onclick="App.pickMode('avatar')">
+            <div class="ico"><svg class="ic lg" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="2.2"/><path d="M5 18c0-2.5 2-3.5 4-3.5s4 1 4 3.5M15 9h4M15 13h3"/></svg></div><h3>数字人口播</h3>
+            <p>上传一张形象照，AI 数字人真人般对口型开播，适合 IP 打造 / 带货口播。</p>
+            <span class="price">1 秒成片 = 1 秒余额</span>
+          </div>
+          <div class="mode" data-m="pip" onclick="App.pickMode('pip')">
+            <div class="ico"><svg class="ic lg" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><rect x="12" y="11" width="8" height="7" rx="1"/></svg></div><h3>商品讲解画中画</h3>
+            <p>商品图全屏展示，数字人小窗同步讲解，适合商品带货 / 种草测评。</p>
+            <span class="price">1 秒成片 = 1 秒余额</span>
+          </div>
+          <div class="mode" data-m="mixcut" onclick="App.pickMode('mixcut')">
+            <div class="ico"><svg class="ic lg" viewBox="0 0 24 24"><rect x="2" y="4" width="14" height="16" rx="2"/><path d="M16 8l6-3v14l-6-3z"/></svg></div><h3>实景混剪</h3>
+            <p>上传手机实拍视频，AI 按口播逐句切段拼接 + 配音配乐字幕封面，适合探店 / 门店日常。</p>
+            <span class="price">1 秒成片 = 0.2 秒余额</span>
+          </div>
+          <div class="mode" data-m="podcast" onclick="App.pickMode('podcast')">
+            <div class="ico"><svg class="ic lg" viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M8 21h8"/></svg></div><h3>播客 · 双人对话</h3>
+            <p>两个人音色一问一答聊话题，配画面 + 字幕 + 封面，适合观点 / 访谈 / 科普。</p>
+            <span class="price">1 秒成片 = 0.2 秒余额</span>
+          </div>
+          <div class="mode" data-m="lecture" onclick="App.pickMode('lecture')">
+            <div class="ico"><svg class="ic lg" viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19a2 2 0 0 1 2-2h13"/><path d="M9 7h6M9 11h4"/></svg></div><h3>讲义课件</h3>
+            <p>上传 PPTX / PDF 课件，逐页补讲稿配音，自动加章节开场 + 课程导航条 + 重点框，适合课程 / 培训。</p>
+            <span class="price">1 秒成片 = 0.2 秒余额</span>
+          </div>
+        </div>
+
+        <!-- 风格网格 -->
+        <div style="margin-top:var(--space-5)">
+          <h2 style="font-size:16px">视觉风格<span class="sub">点卡片选用 · 悬停看动态样片 · 右侧实时预览</span></h2>
+          <div class="styleCats" id="styleCats"></div>
+          <div class="styleGrid" id="styleGrid"></div>
+        </div>
+
+        <!-- WP21 背景图中心 -->
+        <div style="margin-top:var(--space-5)">
+          <h2 style="font-size:16px">背景图中心<span class="sub">40 张自产 16:9 · 点选直接作为出片底图</span></h2>
+          <div class="styleCats" id="bgCats"></div>
+          <div class="bgGrid" id="bgGrid"></div>
+        </div>
+
+        <div style="margin-top:var(--space-5);text-align:right">
+          <button class="big" id="btnStep2" disabled onclick="App.goto('p2')">下一步 →</button>
+        </div>
+      </div>
+
+      <!-- ③ 文案 -->
+      <div class="panel" id="p2">
+        <h2>第三步 · 一句话生成文案<span class="sub">可生成 3 版挑一版</span></h2>
+        <p class="hint">想说点什么？一句话描述主题，AI 写标题、口播稿、发布文案与话题。生成后每一句都可以手改。</p>
+        <div class="topicRow">
+          <input id="topic" placeholder="例如：小区门口新开的手打柠檬茶，为什么年轻人排队？">
+          <button id="btnScript" onclick="App.aiScript(1)"><svg class="ic sm" viewBox="0 0 24 24"><path d="M12 2l2.4 6.9L21 11l-6.6 2.1L12 20l-2.4-6.9L3 11l6.6-2.1z"/></svg>生成文案</button>
+          <button class="ghost" id="btnScript3" onclick="App.aiScript(3)" data-tip="一次生成 3 版任你挑">生成 3 版</button>
+        </div>
+        <div class="setLine" style="margin-bottom:var(--space-3)">
+          <button class="ghost" onclick="App.showCopyLib()"><svg class="ic sm" viewBox="0 0 24 24"><path d="M4 4h11l5 5v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1z"/></svg>从文案库挑</button>
+          <button class="ghost" onclick="App.showExtract()"><svg class="ic sm" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7 0l2-2a5 5 0 0 0-7-7l-1 1"/><path d="M14 11a5 5 0 0 0-7 0l-2 2a5 5 0 0 0 7 7l1-1"/></svg>粘贴抖音链接提取</button>
+          <button class="ghost" onclick="App.favScript()"><svg class="ic sm" viewBox="0 0 24 24"><path d="M12 3l2.7 5.5 6 .9-4.3 4.2 1 6-5.4-2.8-5.4 2.8 1-6L3.3 9.4l6-.9z"/></svg>收藏当前文案</button>
+        </div>
+        <!-- 三版文案 -->
+        <div class="verGrid" id="verGrid" style="display:none"></div>
+        <div class="metaGrid">
+          <div><label class="fld">视频标题（可改）</label><input id="title" placeholder="生成后自动填入"></div>
+          <div><label class="fld">封面大字（3 行 × 每行 24 字；换行或 | 分行）</label><input id="coverTitle" placeholder="生成后自动填入，封面主标题"></div>
+        </div>
+        <div class="metaGrid">
+          <div><label class="fld">封面模板（WP18 · 8 套）</label>
+            <select id="coverTemplate">
+              <option value="">跟随风格</option>
+              <option value="cover-01">极简墨白</option><option value="cover-02">深海科技</option>
+              <option value="cover-03">暖阳橙调</option><option value="cover-04">沙丘暖金</option>
+              <option value="cover-05">棱镜未来</option><option value="cover-06">手账纸感</option>
+              <option value="cover-07">极光绸缎</option><option value="cover-08">霓虹聚光</option>
+            </select>
+          </div>
+          <div><label class="fld">封面署名（≤40 字）</label><input id="coverSign" placeholder="例如：@你的昵称"></div>
+        </div>
+        <label class="chk"><input type="checkbox" id="coverIntro"> 封面放入视频开头（0.15 秒，可预览）</label>
+        <div class="metaGrid">
+          <div><label class="fld">发布文案（可改）</label><input id="caption" placeholder="生成后自动填入"></div>
+          <div><label class="fld"># 话题标签（可改）</label><input id="hashtags" placeholder="例如：#新店 #探店 #干货"></div>
+        </div>
+        <label class="fld">口播稿（每句一屏，可增删改；发音纠偏只改配音，不改字幕）</label>
+        <div id="scenesBox" style="margin-top:6px"></div>
+        <div style="margin-top:var(--space-3);display:flex;gap:var(--space-2);align-items:center">
+          <button class="ghost" onclick="App.addScene()">＋ 加一句</button>
+          <span class="hint" id="estTxt" style="margin:0"></span>
+        </div>
+        <div style="margin-top:var(--space-4);text-align:right">
+          <button class="big" onclick="App.goto('p3')">下一步 →</button>
+        </div>
+      </div>
+
+      <!-- ④ 参数与素材 -->
+      <div class="panel" id="p3">
+        <h2>第四步 · 参数 + 素材</h2>
+        <p class="hint">时长 / 画幅 / 人声 / 音乐风格。人声可用官方预设，也可录 10~30 秒克隆你自己的声音。</p>
+        <div class="params">
+          <div class="pbox"><label>视频时长</label><div class="opts" id="optDur"></div></div>
+          <div class="pbox"><label>画幅</label><div class="opts" id="optAspect"></div></div>
+          <div class="pbox"><label>视频类型（决定画面配色、版式与默认节奏）</label><div class="opts" id="optType"></div></div>
+          <div class="pbox"><label>配乐情绪（只选感觉，不编音符）</label><div class="opts" id="optMusic"></div></div>
+        </div>
+        <div class="pbox" style="margin-top:var(--space-3)">
+          <label>双语字幕 + 数字人出镜</label>
+          <div class="setLine" style="gap:var(--space-4)">
+            <span class="seg" id="segLang">
+              <button data-v="zh" class="on" onclick="App.setSubLang('zh')">中文</button>
+              <button data-v="en" onclick="App.setSubLang('en')">英文</button>
+              <button data-v="zh-en" onclick="App.setSubLang('zh-en')">中英双语</button>
+            </span>
+            <span id="exposureSeg" style="display:none">
+              <span class="seg" id="segExposure">
+                <button data-v="full" class="on" onclick="App.setExposure('full')">全程出镜</button>
+                <button data-v="key" onclick="App.setExposure('key')">重点出镜</button>
+              </span>
+            </span>
+          </div>
+        </div>
+        <div class="pbox" style="margin-top:var(--space-3)">
+          <label>字幕花字（选填）：命中关键词自动高亮（最多 8 个词）</label>
+          <div class="setLine">
+            <input id="fancyWords" placeholder="限时, 5折, 包邮（空格/逗号分隔）" style="flex:1;min-width:180px">
+            <select id="fancyStyle">
+              <option value="金亮">金色加粗</option>
+              <option value="橘弹">橙色放大</option>
+              <option value="红警">红色警示</option>
+            </select>
+          </div>
+        </div>
+        <div class="pbox" style="margin-top:var(--space-3)">
+          <label>配乐强度 + 试听（曲库本地，试听不花云端秒数）</label>
+          <div class="opts" id="optMusicEnergy" style="margin-bottom:var(--space-2)"></div>
+          <div class="setLine">
+            <button class="ghost" id="btnMusicSwap" onclick="App.musicSwap()"><svg class="ic sm" viewBox="0 0 24 24"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>换一首 / 试听</button>
+            <button class="ghost" onclick="App.pickBgm()"><svg class="ic sm" viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>上传自己的音乐（≤32MB）</button>
+            <button class="ghost" id="btnClearBgm" onclick="App.clearBgm()">清除上传</button>
+            <span class="chip" id="bgmTxt">当前：自动选曲</span>
+          </div>
+          <!-- 曲目列表：按情绪筛选，点 ▶ 试听，点击选中（列表选曲） -->
+          <div id="musicList" style="margin-top:var(--space-2);max-height:220px;overflow-y:auto;border:1px solid var(--line,#e0e0e0);border-radius:8px;padding:4px"></div>
+          <p class="hint" style="margin-top:4px">点列表里的曲名可精确选曲（选中后生成时用这首）；不选则按情绪自动配乐。</p>
+        </div>
+        <div class="pbox" style="margin-top:var(--space-3)">
+          <label>人声（点 ▶ 试听；克隆音色登记一次扣 <span id="enrollCost">5</span> 秒，每设备 <span id="voiceMax">5</span> 个）</label>
+          <div id="voiceList"></div>
+          <button class="ghost" style="margin-top:var(--space-2)" onclick="App.showClone()"><svg class="ic sm" viewBox="0 0 24 24"><path d="M12 2a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>克隆我的声音</button>
+        </div>
+        <div class="assets">
+          <div class="drop" id="dropAvatar" style="display:none">
+            <div class="big"><svg class="ic lg" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="2.2"/><path d="M5 18c0-2.5 2-3.5 4-3.5s4 1 4 3.5M15 9h4"/></svg></div><b>选择数字人形象</b>
+            <div class="avatarPick" id="avatarPick"></div>
+            <p id="avatarTxt">点上面的内置形象直接用，也可以上传自己的照片</p>
+            <button class="ghost" onclick="App.pickAvatar()">上传我的照片</button>
+          </div>
+          <div class="drop" id="dropProducts" onclick="App.pickProducts()" style="display:none">
+            <div class="big"><svg class="ic lg" viewBox="0 0 24 24"><path d="M21 8l-9-5-9 5v8l9 5 9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg></div><b>选择商品图（可多选）</b>
+            <p>商品实拍图按口播顺序轮播为底片</p>
+            <div id="productThumbs"></div>
+          </div>
+          <div class="drop" id="dropImages" onclick="App.pickImages()">
+            <div class="big"><svg class="ic lg" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg></div><b>配图（可选，纯图文模式用）</b>
+            <p>有自己的图片就传，没有就 AI 版式全包</p>
+            <div id="imageThumbs"></div>
+          </div>
+          <div class="drop" id="dropVideos" onclick="App.pickVideos()" style="display:none">
+            <div class="big"><svg class="ic lg" viewBox="0 0 24 24"><rect x="2" y="4" width="14" height="16" rx="2"/><path d="M16 8l6-3v14l-6-3z"/></svg></div><b>实拍视频素材（可多选，实景混剪用）</b>
+            <p>手机拍的门店/商品/过程片段都行，AI 按口播逐句切段拼接</p>
+            <div id="videoThumbs"></div>
+          </div>
+          <div class="drop" id="dropLecture" onclick="App.pickLecture()" style="display:none">
+            <div class="big"><svg class="ic lg" viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19a2 2 0 0 1 2-2h13"/></svg></div><b>上传课件（PPTX / PDF，讲义课件用）</b>
+            <p>≤100MB、≤100 页；导入后逐页补讲稿再出片</p>
+            <p id="lectureTxt">未导入课件</p>
+            <div id="lecturePages"></div>
+            <button class="ghost" onclick="App.aiLectureScript(event)">AI 补全每页讲稿</button>
+          </div>
+        </div>
+        <div style="margin-top:var(--space-4);text-align:right">
+          <button class="big" onclick="App.goto('p4')">下一步 →</button>
+        </div>
+      </div>
+
+      <!-- ⑤ 生成与交付 -->
+      <div class="panel" id="p4">
+        <h2>第五步 · 生成成片</h2>
+        <p class="hint">云端数字人一般 1~3 分钟；纯图文本地合成约 1~2 分钟。生成后自动交付成片 + 封面 + 发布文案。可单条生成，也可批量排队。</p>
+        <div class="genBar">
+          <div class="cost">本条预计消耗 <b id="costTxt">…</b> 秒余额（当前余额 <span id="bal2">…</span> 秒）</div>
+          <div class="stageBar" id="stageBar"></div>
+          <div id="prog"><div id="progIn"></div></div>
+          <div id="progTxt">待生成</div>
+          <div class="errBox" id="errBox"></div>
+          <div style="margin-top:var(--space-3);display:flex;gap:var(--space-3);flex-wrap:wrap">
+            <button class="big" id="btnGen" onclick="App.generate()"><svg class="ic sm" viewBox="0 0 24 24"><polygon points="6 3 20 12 6 21 6 3"/></svg>开始生成</button>
+            <button class="ghost" onclick="App.showBatch()"><svg class="ic sm" viewBox="0 0 24 24"><path d="M12 3v12M8 11l4 4 4-4"/><path d="M4 19h16"/></svg>批量生成</button>
+            <button class="ghost" id="btnOpenDir" style="display:none" onclick="App.openOut()"><svg class="ic sm" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>打开成品目录</button>
+          </div>
+        </div>
+        <div class="result" id="result">
+          <video id="resVideo" controls></video>
+          <div class="resSide">
+            <div class="cap" id="resCap"></div>
+            <div class="qc" id="resQc"></div>
+            <div class="row" style="margin-top:var(--space-3)">
+              <button onclick="App.copyCap()"><svg class="ic sm" viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg>复制标题和发布文案</button>
+              <button class="ghost" onclick="App.openOut()"><svg class="ic sm" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>打开目录</button>
+              <button class="ghost" onclick="App.newProject()">再做一条</button>
+            </div>
+            <div class="publish">
+              <p>半自动发布：按平台改好文案 → 复制 → 打开发布后台 → 手动上传成片（不采集平台 Cookie，不自动代发）</p>
+              <div id="perPlatformBox"></div>
+              <div class="row" style="margin-top:var(--space-3)">
+                <button class="ghost" id="btnExportZip" style="display:none" onclick="App.exportZip()"><svg class="ic sm" viewBox="0 0 24 24"><path d="M21 8l-9-5-9 5v8l9 5 9-5z"/><path d="M3 8l9 5 9-5"/></svg>导出发布包 ZIP（成片+封面+文案）</button>
+                <button class="ghost" id="btnRecut" style="display:none" onclick="App.toggleRecut()"><svg class="ic sm" viewBox="0 0 24 24"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4L8.1 15.9M14.5 14.5L20 20M8.1 8.1L12 12"/></svg>精剪（删句子重合成）</button>
+              </div>
+              <div id="recutBox" style="display:none">
+                <p class="hint">勾选要保留的句子（点句子可切换）。删句不重扣费，输出新文件 video-cutN.mp4，原片保留。</p>
+                <div id="recutList"></div>
+                <div class="row" style="margin-top:var(--space-2)">
+                  <button id="btnRecutGo" onclick="App.runRecut()"><svg class="ic sm" viewBox="0 0 24 24"><polygon points="6 3 20 12 6 21 6 3"/></svg>生成精剪版</button>
+                  <span id="recutProg" class="hint"></span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div></div>
+
+    <!-- ── 右常驻预览栏 380px ── -->
+    <aside id="preview">
+      <div class="prevTabs">
+        <div class="prevTab on" data-t="video" onclick="App.prevTab('video')"><svg class="ic sm" viewBox="0 0 24 24"><polygon points="6 3 20 12 6 21 6 3"/></svg>成片</div>
+        <div class="prevTab" data-t="cover" onclick="App.prevTab('cover')"><svg class="ic sm" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>封面</div>
+        <div class="prevTab" data-t="sub" onclick="App.prevTab('sub')"><svg class="ic sm" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M6 15h4M13 15h5M6 11h12"/></svg>字幕</div>
+        <div class="prevTab" data-t="music" onclick="App.prevTab('music')"><svg class="ic sm" viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>配乐</div>
+      </div>
+      <div class="prevBody">
+        <div class="prevFree"><svg class="ic sm" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>本地实时预览 · 不扣费 · 不调云端</div>
+        <div class="prevStage" id="prevStage"><div class="placeholder">选好模式与风格后，这里实时出图</div></div>
+        <div class="prevMeta" id="prevMeta">预览随当前选择自动刷新（防抖 400ms）</div>
+      </div>
+    </aside>
+  </div>
+
+  <div class="foot">
+    <span>扣秒规则：数字人 / 画中画 1秒=1秒 · 纯图文 / 实景混剪 / 播客 1秒=0.2秒 · 克隆音色登记 <span id="footEnroll">5</span> 秒/个</span>
+    <div class="spacer"></div>
+    <span id="stateTxt"></span>
+  </div>
+</div>
+
+<!-- 激活 + 账号遮罩 -->
+<div id="gate"><div class="mbox">
+  <div id="gateAct">
+    <h3><svg class="ic" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>激活微客AI 工作台</h3>
+    <p class="hint">把机器码发给客服领激活码。一码可激活你自己的多台电脑。</p>
+    <div class="mc" id="gateMc">…</div>
+    <div style="text-align:center;margin-bottom:var(--space-3)"><button class="ghost" onclick="App.copyMc()"><svg class="ic sm" viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg>复制机器码</button></div>
+    <input id="gateKey" placeholder="粘贴激活码" style="width:100%">
+    <div class="errBox" id="gateErr"></div>
+    <div style="margin-top:var(--space-4);display:flex;justify-content:flex-end;gap:var(--space-2)">
+      <button id="btnAct" onclick="App.activate()">立即激活</button>
+    </div>
+  </div>
+  <div id="gateAcct" style="display:none">
+    <h3 id="h3AcctTitle">登录 / 注册账号</h3>
+    <p class="hint">秒数跟账号走：换电脑、重装软件，登录同一个账号秒数都在。新账号送 30 秒体验金，填邀请码注册送 60 秒。</p>
+    <input id="acctUser" placeholder="手机号（11 位）" maxlength="11" inputmode="numeric" autocomplete="username" style="width:100%">
+    <input id="acctPass" type="password" placeholder="密码（至少 6 位）" style="width:100%">
+    <input id="acctRef" placeholder="邀请码（选填，填了注册多送 30 秒）" style="width:100%;margin-top:8px">
+    <div id="acctSmsRow" style="display:none;margin-top:8px;gap:8px">
+      <input id="acctSms" placeholder="短信验证码" maxlength="6" inputmode="numeric" autocomplete="one-time-code" style="flex:1;min-width:0">
+      <button class="ghost" id="btnSms" onclick="App.acctSendSms()" style="white-space:nowrap">获取验证码</button>
+    </div>
+    <input id="acctNewPass" type="password" placeholder="新密码（至少 6 位）" style="width:100%;display:none">
+    <div class="errBox" id="acctErr"></div>
+    <div id="acctAuthBtns" style="margin-top:var(--space-4);display:flex;justify-content:flex-end;gap:var(--space-2);align-items:center">
+      <button class="ghost" id="btnForgot" onclick="App.acctForgot()" style="margin-right:auto;border:none;background:none;color:var(--tx3);text-decoration:underline;padding:0">忘记密码？</button>
+      <button class="ghost" onclick="App.acctLogin()">登 录</button>
+      <button id="btnReg" onclick="App.acctRegister()">注 册</button>
+    </div>
+    <div id="acctResetBtns" style="margin-top:var(--space-4);display:none;justify-content:flex-end;gap:var(--space-2)">
+      <button class="ghost" onclick="App.acctBackAuth()">返回登录</button>
+      <button id="btnReset" onclick="App.acctReset()">重置密码</button>
+    </div>
+  </div>
+</div></div>
+
+<!-- 账号管理弹窗 -->
+<div class="modal" id="mAccount"><div class="mbox">
+  <h3><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 4-6 8-6s8 2 8 6"/></svg>账号 <span id="acctName"></span></h3>
+  <div class="setRow">
+    <label class="fld">修改密码（改密后其它设备需重新登录）</label>
+    <input id="acctOld" type="password" placeholder="当前密码" style="width:100%">
+    <input id="acctNew" type="password" placeholder="新密码（至少 6 位）" style="width:100%">
+  </div>
+  <div style="margin-top:var(--space-3);display:flex;justify-content:flex-end;gap:var(--space-2)">
+    <button class="ghost" onclick="App.acctLogout()">退出登录</button>
+    <button onclick="App.acctChangePass()">修改密码</button>
+    <button class="ghost" onclick="App.hide('mAccount')">关闭</button>
+  </div>
+</div></div>
+
+<!-- 充值弹窗 -->
+<div class="modal" id="mBuy"><div class="mbox">
+  <h3><svg class="ic" viewBox="0 0 24 24"><path d="M6 2h12v20l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg>充值秒数</h3>
+  <div class="plans" id="planBox"></div>
+  <p class="hint">点套餐 → 微信/支付宝扫码支付 → 自动到账（本窗口余额自动刷新）。</p>
+  <div style="display:flex;gap:var(--space-2);margin-top:var(--space-2)">
+    <input id="cardCode" placeholder="卡密兑换：输入卡密" style="flex:1">
+    <button onclick="App.redeem()">兑换</button>
+  </div>
+  <div style="margin-top:var(--space-4);text-align:right"><button class="ghost" onclick="App.hide('mBuy')">关闭</button></div>
+</div></div>
+
+<!-- 克隆弹窗 -->
+<div class="modal" id="mClone"><div class="mbox">
+  <h3><svg class="ic" viewBox="0 0 24 24"><path d="M12 2a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>克隆我的声音</h3>
+  <p class="hint">录或传 10~30 秒安静环境的清晰人声，自然说话即可。登记一次扣 <span id="enrollCost2">5</span> 秒。</p>
+  <input id="cloneName" placeholder="给音色起个名字，例如：我的声音" style="width:100%">
+  <div class="recBox">
+    <div class="dot" id="recDot" onclick="App.recToggle()"><svg class="ic" viewBox="0 0 24 24"><path d="M12 2a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></div>
+    <p id="recTxt">点击开始录音（最短 10 秒，最长 30 秒）</p>
+  </div>
+  <div style="display:flex;gap:var(--space-2);justify-content:center;margin-top:var(--space-1)">
+    <button class="ghost" onclick="App.pickAudio()">或上传音频文件（wav/mp3）</button>
+  </div>
+  <div class="errBox" id="cloneErr"></div>
+  <div style="margin-top:var(--space-4);display:flex;justify-content:flex-end;gap:var(--space-2)">
+    <button class="ghost" onclick="App.hide('mClone')">取消</button>
+    <button id="btnEnroll" onclick="App.enroll()">登记（扣 <span id="enrollCost3">5</span> 秒）</button>
+  </div>
+</div></div>
+
+<!-- 历史抽屉 -->
+<div class="drawer" id="mHistory">
+  <div class="drawerBox">
+    <div class="drawerHead">
+      <h3><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>草稿 / 成片历史</h3>
+      <button class="ghost" onclick="App.hide('mHistory')">关闭 ✕</button>
+    </div>
+    <div class="hint">点击「回填参数」把历史文案与素材载回工作台，微调后再出一版；点封面播放成片。</div>
+    <div class="setLine" style="margin-bottom:var(--space-2)">
+      <select id="histFolder" onchange="App.renderHistory()"><option value="">全部作品夹</option><option value="none">未归档</option></select>
+      <select id="histStatus" onchange="App.renderHistory()">
+        <option value="all">全部状态</option><option value="done">已完成</option>
+        <option value="failed">失败</option><option value="in_progress">进行中</option>
+      </select>
+      <input id="histNewFolder" placeholder="新作品夹名称（勾选后点归档）" maxlength="60">
+      <button class="ghost" onclick="App.historyFolder()">归档所选</button>
+      <button class="ghost" onclick="App.historyZip()">打包下载所选（≤200）</button>
+      <span class="hint" id="histSelTxt">已选 0 条</span>
+    </div>
+    <div id="historyList" class="historyList"></div>
+  </div>
+</div>
+
+<!-- 样片墙抽屉 -->
+<div class="drawer" id="mSamples">
+  <div class="drawerBox">
+    <div class="drawerHead">
+      <h3><svg class="ic" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 15l5-5 4 4 3-3 8 8"/></svg>样片墙</h3>
+      <button class="ghost" onclick="App.hide('mSamples')">关闭 ✕</button>
+    </div>
+    <div class="hint">行业成片样例，点「用这个风格」直接选用该视觉风格。</div>
+    <div id="samplesList" class="styleGrid"></div>
+  </div>
+</div>
+
+<!-- 文案库抽屉 -->
+<div class="drawer" id="mCopyLib">
+  <div class="drawerBox">
+    <div class="drawerHead">
+      <h3><svg class="ic" viewBox="0 0 24 24"><path d="M4 4h11l5 5v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1z"/></svg>文案库</h3>
+      <button class="ghost" onclick="App.hide('mCopyLib')">关闭 ✕</button>
+    </div>
+    <div class="setLine" style="margin-bottom:var(--space-3)">
+      <input id="clQ" placeholder="搜索关键词" style="flex:1">
+      <button class="ghost" onclick="App.loadCopyLib()">搜索</button>
+    </div>
+    <div id="copyLibList" class="itemList"></div>
+  </div>
+</div>
+
+<!-- 收藏夹抽屉 -->
+<div class="drawer" id="mFav">
+  <div class="drawerBox">
+    <div class="drawerHead">
+      <h3><svg class="ic" viewBox="0 0 24 24"><path d="M12 3l2.7 5.5 6 .9-4.3 4.2 1 6-5.4-2.8-5.4 2.8 1-6L3.3 9.4l6-.9z"/></svg>收藏夹</h3>
+      <button class="ghost" onclick="App.hide('mFav')">关闭 ✕</button>
+    </div>
+    <div class="hint">收藏的文案与选题，点「采用」载回工作台。</div>
+    <div id="favList" class="itemList"></div>
+  </div>
+</div>
+
+<!-- 邀请有礼抽屉 -->
+<div class="drawer" id="mReferral">
+  <div class="drawerBox">
+    <div class="drawerHead">
+      <h3><svg class="ic" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2 20c0-3.5 3-5 7-5s7 1.5 7 5"/><path d="M17 8h5M19.5 5.5v5"/></svg>邀请有礼</h3>
+      <button class="ghost" onclick="App.hide('mReferral')">关闭 ✕</button>
+    </div>
+    <p class="hint">把邀请码发给朋友：TA 填码注册立得 <b id="refSignup">60</b> 秒，TA 首次真实出片后你再得 <b id="refReward">60</b> 秒。奖励只能用于出片，不可提现、不可转让。</p>
+    <div class="refStats">
+      <div class="refStat"><b id="refPendingN">0</b><span>已邀请（待出片）</span></div>
+      <div class="refStat"><b id="refSuccessN">0</b><span>邀请成功</span></div>
+      <div class="refStat"><b id="refPendSec">0</b><span>待入账秒数</span></div>
+      <div class="refStat"><b id="refEarnSec">0</b><span>已得秒数</span></div>
+    </div>
+    <label class="fld">我的邀请码</label>
+    <div class="setLine"><input id="refCode" readonly style="flex:1;font-size:16px;letter-spacing:2px"><button onclick="App.copyRefCode()">复制</button></div>
+    <label class="fld" style="margin-top:var(--space-3)">一键分享文案</label>
+    <div class="shareBox" id="refShare"></div>
+    <button class="ghost" onclick="App.copyRefShare()" style="margin-top:var(--space-2)"><svg class="ic sm" viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg>复制分享文案</button>
+  </div>
+</div>
+
+<!-- 团队抽屉 -->
+<div class="drawer" id="mTeam">
+  <div class="drawerBox">
+    <div class="drawerHead">
+      <h3><svg class="ic" viewBox="0 0 24 24"><circle cx="8" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M2 20c0-3 2.5-4.5 6-4.5s6 1.5 6 4.5"/><path d="M14 20c0-2.5 1.5-3.8 4-3.8s4 1.3 4 3.8"/></svg>团队</h3>
+      <button class="ghost" onclick="App.hide('mTeam')">关闭 ✕</button>
+    </div>
+    <div class="empty"><svg class="ic" viewBox="0 0 24 24"><circle cx="8" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M2 20c0-3 2.5-4.5 6-4.5s6 1.5 6 4.5"/></svg>团队版（1 位老板 + 10 位员工共用余额）即将上线，本版本暂未开放。</div>
+  </div>
+</div>
+
+<!-- 账单抽屉 -->
+<div class="drawer" id="mBilling">
+  <div class="drawerBox">
+    <div class="drawerHead">
+      <h3><svg class="ic" viewBox="0 0 24 24"><path d="M6 2h12v20l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg>积分账单</h3>
+      <div><button class="ghost" onclick="App.exportBilling()">导出 CSV</button> <button class="ghost" onclick="App.hide('mBilling')">关闭 ✕</button></div>
+    </div>
+    <div class="hint">余额每一笔进出都记在这里，可复算：生成扣秒、失败/超时自动退还、充值到账、邀请奖励。</div>
+    <div id="billList" class="itemList"></div>
+    <div style="text-align:center;margin-top:var(--space-3)"><button class="ghost" id="btnBillMore" onclick="App.loadBilling(true)" style="display:none">加载更多</button></div>
+  </div>
+</div>
+
+<!-- 消息中心抽屉 -->
+<div class="drawer" id="mNotif">
+  <div class="drawerBox">
+    <div class="drawerHead">
+      <h3><svg class="ic" viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg>消息中心</h3>
+      <button class="ghost" onclick="App.readAllNotif()">全部已读</button>
+      <button class="ghost" onclick="App.hide('mNotif')">关闭 ✕</button>
+    </div>
+    <div id="notifList" class="itemList"></div>
+  </div>
+</div>
+
+<!-- 抖音链接提取弹窗 -->
+<div class="modal" id="mExtract"><div class="mbox">
+  <h3><svg class="ic" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7 0l2-2a5 5 0 0 0-7-7l-1 1"/><path d="M14 11a5 5 0 0 0-7 0l-2 2a5 5 0 0 0 7 7l1-1"/></svg>粘贴抖音链接提取文案</h3>
+  <p class="hint">粘贴抖音作品分享链接，AI 抽出口播文案供你改写（仅支持 douyin.com 链接；失败请直接粘贴文案）。</p>
+  <input id="extractUrl" placeholder="https://v.douyin.com/xxxx/" style="width:100%">
+  <div class="errBox" id="extractErr"></div>
+  <div style="margin-top:var(--space-4);display:flex;justify-content:flex-end;gap:var(--space-2)">
+    <button class="ghost" onclick="App.hide('mExtract')">取消</button>
+    <button id="btnExtract" onclick="App.runExtract()">提取</button>
+  </div>
+</div></div>
+
+<!-- 批量生成抽屉 -->
+<div class="drawer" id="mBatch">
+  <div class="drawerBox">
+    <div class="drawerHead">
+      <h3><svg class="ic" viewBox="0 0 24 24"><path d="M12 3v12M8 11l4 4 4-4"/><path d="M4 19h16"/></svg>批量生成</h3>
+      <button class="ghost" onclick="App.hide('mBatch')">关闭 ✕</button>
+    </div>
+    <p class="hint">一行一个主题，逐条排队出片（沿用当前模式 / 风格 / 参数），完成后打包下载。</p>
+    <textarea id="batchTopics" rows="8" placeholder="手打柠檬茶为什么年轻人排队？&#10;大学城最火的三家小吃店&#10;自制柠檬茶教程"></textarea>
+    <div style="display:flex;gap:var(--space-2);margin-top:var(--space-3)">
+      <button id="btnBatchGo" onclick="App.runBatch()"><svg class="ic sm" viewBox="0 0 24 24"><polygon points="6 3 20 12 6 21 6 3"/></svg>加入队列并生成</button>
+      <span class="hint" id="batchHint" style="margin:0"></span>
+    </div>
+    <div class="batchList" id="batchList"></div>
+  </div>
+</div>
+
+<!-- 读音纠偏弹窗 -->
+<div class="modal" id="mPron"><div class="mbox">
+  <h3><svg class="ic" viewBox="0 0 24 24"><path d="M12 2a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>配音读音纠偏</h3>
+  <p class="hint">格式：原文 → 同音替换。只影响「念出来的音」，字幕与封面始终显示原文（念对音，不错字）。</p>
+  <div id="pronList" class="pronList"></div>
+  <div style="display:flex;gap:var(--space-2);margin-top:var(--space-3)">
+    <input id="pronK" placeholder="原文，如 重庆" style="flex:1">
+    <input id="pronV" placeholder="替换，如 虫庆" style="flex:1">
+    <button onclick="App.pronAdd()">添加</button>
+  </div>
+  <div style="margin-top:var(--space-4);display:flex;justify-content:flex-end;gap:var(--space-2)">
+    <button class="ghost" onclick="App.hide('mPron')">取消</button>
+    <button id="btnPronSave" onclick="App.pronSave()">保存</button>
+  </div>
+</div></div>
+
+<!-- 设置弹窗 -->
+<div class="modal" id="mSettings"><div class="mbox" style="width:540px">
+  <h3><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.6 1.6 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.6 1.6 0 0 0-1.8-.3 1.6 1.6 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.6 1.6 0 0 0-1-1.5 1.6 1.6 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.6 1.6 0 0 0 .3-1.8 1.6 1.6 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.6 1.6 0 0 0 1.5-1 1.6 1.6 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.6 1.6 0 0 0 1.8.3h0a1.6 1.6 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.6 1.6 0 0 0 1 1.5h0a1.6 1.6 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.6 1.6 0 0 0-.3 1.8v0a1.6 1.6 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.6 1.6 0 0 0-1.5 1z"/></svg>设置</h3>
+  <p class="hint">这里的选项是这台机器的全局偏好：选一次，以后每次生成自动带上。单条视频要改，在参数步临时改即可。</p>
+  <div class="setRow">
+    <label class="fld">输出目录（每条视频自动建子文件夹，成片/封面/文案成套）</label>
+    <div class="setLine">
+      <input id="setOutDir" readonly>
+      <button class="ghost" onclick="App.pickOutDir()">选择…</button>
+      <button class="ghost" onclick="App.openOutDir()">打开</button>
+    </div>
+  </div>
+  <div class="setRow">
+    <label class="fld">缓存清理（只删试听缓存、过期录音和崩溃残留中间件；成片、草稿、历史不动）</label>
+    <div class="setLine">
+      <button class="ghost" onclick="App.cleanCache()"><svg class="ic sm" viewBox="0 0 24 24"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14"/></svg>一键清理缓存</button>
+      <span class="hint" id="cleanCacheTxt"></span>
+    </div>
+  </div>
+  <div class="setRow">
+    <label class="fld">默认音色（点一次记住，下次自动选中）</label>
+    <select id="setVoice"></select>
+  </div>
+  <div class="setRow">
+    <label class="fld">默认主播形象（数字人 / 画中画没单独选时用它）</label>
+    <div class="avatarPick" id="setAvatarPick"></div>
+  </div>
+  <div class="setRow">
+    <label class="fld">默认出片参数</label>
+    <div class="setGrid">
+      <select id="setDur"></select>
+      <select id="setType"></select>
+      <select id="setMusic"></select>
+      <select id="setMusicEnergy"></select>
+      <select id="setAspect"></select>
+    </div>
+  </div>
+  <div class="setRow">
+    <label class="fld">配置预设（只存风格/背景/音色/字体/作者标识/画幅，不存标题正文）</label>
+    <div class="setLine">
+      <input id="presetName" placeholder="预设名称，例如 知识号风格" maxlength="40">
+      <button class="ghost" onclick="App.savePreset()">存为预设</button>
+      <button class="ghost" onclick="App.updatePreset()">更新选中</button>
+      <button class="ghost" onclick="App.deletePreset()">删除</button>
+    </div>
+    <div class="setLine" style="margin-top:var(--space-2)">
+      <select id="presetList" onchange="App.applyPreset()"><option value="">— 选择预设（点击即套用）—</option></select>
+      <button class="ghost" onclick="App.applyLastPreset()">恢复上次设置</button>
+    </div>
+    <p class="hint" id="presetTip"></p>
+  </div>
+  <div class="setRow">
+    <label class="fld">作者标识（防搬运：视频左上安全区显示昵称+头像）</label>
+    <div class="setLine">
+      <select id="setAuthorMode" onchange="App.authorModeChange()">
+        <option value="off">关闭</option>
+        <option value="both">昵称 + 头像</option>
+        <option value="nick">仅昵称</option>
+        <option value="avatar">仅头像</option>
+      </select>
+      <input id="setAuthorNick" placeholder="昵称（≤16字）" maxlength="16">
+      <button class="ghost" id="setAuthorAvatarBtn" onclick="App.pickAuthorAvatar()">上传头像</button>
+    </div>
+    <p class="hint" id="setAuthorAvatarTxt"></p>
+  </div>
+  <div class="setRow">
+    <label class="fld">AIGC 合规</label>
+    <label class="chk"><input type="checkbox" id="setMaterialOk"> 数字人素材授权：我已确认上传的照片/声音将交由第三方云服务处理（数字人 / 画中画 / 播客出片必需）</label>
+    <label class="chk"><input type="checkbox" id="setAigcWm"> 视频开头显示「AI辅助生成」标识（平台合规建议开启）</label>
+    <p class="hint" id="setAigcTxt"></p>
+  </div>
+  <div class="setRow">
+    <label class="fld">AI 服务模式（社区版自带密钥直连官方 API，密钥只存本机；托管版零配置按秒计费）</label>
+    <div class="setLine">
+      <select id="setAiMode" onchange="App.aiModeChange()">
+        <option value="hosted">托管版 · 零配置开箱即用（按秒计费）</option>
+        <option value="byok">社区版 · 自带密钥（自己充值，零计费）</option>
+      </select>
+      <button class="ghost" id="upgradeBtn" onclick="App.showUpgrade()">升级托管版</button>
+    </div>
+    <div id="byokForm" style="display:none;margin-top:var(--space-2)">
+      <div class="setLine" style="margin-bottom:var(--space-2)">
+        <input id="setDsKey" type="password" placeholder="DeepSeek API key（sk- 开头，用于 AI 文案，必填）">
+        <input id="setDskKey" type="password" placeholder="DashScope API key（选填，用于云端配音；不填用本地配音）">
+      </div>
+      <p class="hint">密钥只保存在这台电脑上（%APPDATA%\WeikeDigitalHuman\byok.json），不经过任何第三方服务器。
+      DeepSeek 申请：platform.deepseek.com ｜ DashScope 申请：bailian.console.aliyun.com。云端配音未填 key 时自动用本机 Kokoro 配音（离线免费）。</p>
+    </div>
+    <p class="hint" id="byokTip"></p>
+  </div>
+  <p class="hint" id="setFile"></p>
+  <div style="margin-top:var(--space-3);display:flex;justify-content:flex-end;gap:var(--space-2)">
+    <button class="ghost" onclick="App.hide('mSettings')">取消</button>
+    <button onclick="App.saveSettingsForm()">保存</button>
+  </div>
+</div></div>
+
+<!-- 再做一条 -->
+<div class="modal" id="mNew"><div class="mbox">
+  <h3>再做一条 · 新项目从哪开始？</h3>
+  <p class="hint">新建项目会独立进历史，不会覆盖上一条成片。</p>
+  <div class="plans">
+    <div class="plan" onclick="App.startNew('blank')"><b>空白</b><p>清空文案与素材，从头写</p></div>
+    <div class="plan on" onclick="App.startNew('copy')"><b>沿用参数</b><p>保留文案素材，新建一条</p></div>
+    <div class="plan" onclick="App.startNew('same')"><b>继续改这版</b><p>不新建，接着改当前项目</p></div>
+  </div>
+  <div style="margin-top:var(--space-4);text-align:right"><button class="ghost" onclick="App.hide('mNew')">取消</button></div>
+</div></div>
+
+<!-- 升级托管版（社区版 → 托管，同一客户端激活即切，无需重装） -->
+<div class="modal" id="mUpgrade"><div class="mbox">
+  <h3>升级托管版 · 不用折腾，开箱即用</h3>
+  <p class="hint">你现在用的是「自带密钥社区版」，完全免费但需要自己充值 API。托管版帮你把这些全包了：</p>
+  <div class="plans">
+    <div class="plan on"><b>零配置</b><p>不用申请、充值、管理任何 API key，打开就能出片</p></div>
+    <div class="plan on"><b>克隆音色</b><p>30 秒录音克隆你自己的声音（社区版不含）</p></div>
+    <div class="plan on"><b>持续更新</b><p>新模板、新音色、新功能自动热更到位</p></div>
+  </div>
+  <p class="hint">按秒计费：纯图文 0.2 秒/秒，数字人/画中画 1 秒/秒。注册即送体验秒数，先试再买。已有秒数直接用。</p>
+  <div style="margin-top:var(--space-4);display:flex;justify-content:flex-end;gap:var(--space-2)">
+    <button class="ghost" onclick="App.hide('mUpgrade')">先用社区版</button>
+    <button onclick="App.upgradeNow()">注册 / 登录并开通</button>
+  </div>
+</div></div>
+
+<!-- 数字人素材授权（出片前一次性确认，勾选后记入设置不再弹） -->
+<div class="modal" id="mMaterial"><div class="mbox">
+  <h3>数字人素材授权确认</h3>
+  <p class="hint">数字人 / 画中画 / 播客模式需要把你上传的照片与声音交给第三方云服务处理（云端合成）。首次使用需确认一次，确认后不再弹出；也可在「设置 → AIGC 合规」里随时开关。</p>
+  <label class="chk"><input type="checkbox" id="matOk"> 我已知晓并同意：照片与声音将交由第三方服务处理，仅用于本次及后续出片</label>
+  <div class="errBox" id="matErr"></div>
+  <div style="margin-top:var(--space-4);display:flex;justify-content:flex-end;gap:var(--space-2)">
+    <button class="ghost" onclick="App._cancelMaterial()">取消</button>
+    <button id="btnMatOk" onclick="App.confirmMaterial()">确认授权并继续生成</button>
+  </div>
+</div></div>
+
+<!-- 更新提示弹窗 -->
+<div class="modal" id="mUpdate"><div class="mbox">
+  <h3>检查更新</h3>
+  <div id="updateInfo" class="hint">正在检查…</div>
+  <div style="margin-top:var(--space-4);text-align:right"><button class="ghost" onclick="App.hide('mUpdate')">关闭</button></div>
+</div></div>
+
+<!-- 新手引导 -->
+<div class="guideOv" id="guideOv">
+  <div class="guidePop" id="guidePop">
+    <h4 id="guideTitle">欢迎来到微客AI工作台</h4>
+    <p id="guideBody">三步出一条成片：定位选题 → 选模式风格写文案 → 生成。右侧预览栏实时出图、不扣费。</p>
+    <div class="gFoot">
+      <span id="guideStep">1 / 3</span>
+      <span><button class="ghost" onclick="App.guideSkip()" style="margin-right:8px">跳过</button><button onclick="App.guideNext()">下一步</button></span>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+<audio id="player" style="display:none"></audio>
+<script src="app.js"></script>
+</body>
+</html>

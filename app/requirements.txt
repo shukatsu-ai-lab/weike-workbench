@@ -1,0 +1,14 @@
+# 微客AI · 自媒体全能工作台（开源版）Python 依赖
+# Python 3.10+ · Windows
+# skia-python 请装与你 Python 版本匹配的轮子（3.10~3.12 均有官方轮子）
+skia-python>=87
+numpy>=1.26
+pillow>=10.0
+imageio-ffmpeg>=0.4.9
+edge-tts>=6.1
+onnxruntime>=1.17
+misaki[zh]>=0.8
+cryptography>=42.0
+pywin32>=306
+python-pptx>=0.6.21
+PyMuPDF>=1.24

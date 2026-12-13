@@ -1,0 +1,365 @@
+{
+  "count": 40,
+  "items": [
+    {
+      "id": "minimal-01",
+      "name": "极简 01",
+      "category": "极简",
+      "category_key": "minimal",
+      "path": "backgrounds/minimal-01.jpg",
+      "thumb": "backgrounds/thumbs/minimal-01.jpg",
+      "source": "微客AI 程序化自产（generate_backgrounds.py）"
+    },
+    {
+      "id": "minimal-02",
+      "name": "极简 02",
+      "category": "极简",
+      "category_key": "minimal",
+      "path": "backgrounds/minimal-02.jpg",
+      "thumb": "backgrounds/thumbs/minimal-02.jpg",
+      "source": "微客AI 程序化自产（generate_backgrounds.py）"
+    },
+    {
+      "id": "minimal-03",
+      "name": "极简 03",
+      "category": "极简",
+      "category_key": "minimal",
+      "path": "backgrounds/minimal-03.jpg",
+      "thumb": "backgrounds/thumbs/minimal-03.jpg",
+      "source": "微客AI 程序化自产（generate_backgrounds.py）"
+    },
+    {
+      "id": "minimal-04",
+      "name": "极简 04",
+      "category": "极简",
+      "category_key": "minimal",
+      "path": "backgrounds/minimal-04.jpg",
+      "thumb": "backgrounds/thumbs/minimal-04.jpg",
+      "source": "微客AI 程序化自产（generate_backgrounds.py）"
+    },
+    {
+      "id": "minimal-05",
+      "name": "极简 05",
+      "category": "极简",
+      "category_key": "minimal",
+      "path": "backgrounds/minimal-05.jpg",
+      "thumb": "backgrounds/thumbs/minimal-05.jpg",
+      "source": "微客AI 程序化自产（generate_backgrounds.py）"
+    },
+    {
+      "id": "minimal-06",
+      "name": "极简 06",
+      "category": "极简",
+      "category_key": "minimal",
+      "path": "backgrounds/minimal-06.jpg",
+      "thumb": "backgrounds/thumbs/minimal-06.jpg",
+      "source": "微客AI 程序化自产（generate_backgrounds.py）"
+    },
+    {
+      "id": "tech-01",
+      "name": "科技 01",
+      "category": "科技",
+      "category_key": "tech",
+      "path": "backgrounds/tech-01.jpg",
+      "thumb": "backgrounds/thumbs/tech-01.jpg",
+      "source": "微客AI 程序化自产（generate_backgrounds.py）"
+    },
+    {
+      "id": "tech-02",
+      "name": "科技 02",
+      "category": "科技",
+      "category_key": "tech",
+      "path": "backgrounds/tech-02.jpg",
+      "thumb": "backgrounds/thumbs/tech-02.jpg",
+      "source": "微客AI 程序化自产（generate_backgrounds.py）"
+    },
+    {
+      "id": "tech-03",
+      "name": "科技 03",
+      "category": "科技",
+      "category_key": "tech",
+      "path": "backgrounds/tech-03.jpg",
+      "thumb": "backgrounds/thumbs/tech-03.jpg",
+      "source": "微客AI 程序化自产（generate_backgrounds.py）"
+    },
+    {
+      "id": "tech-04",
+      "name": "科技 04",
+      "category": "科技",
+      "category_key": "tech",
+      "path": "backgrounds/tech-04.jpg",
+      "thumb": "backgrounds/thumbs/tech-04.jpg",
+      "source": "微客AI 程序化自产（generate_backgrounds.py）"
+    },
+    {
+      "id": "tech-05",
+      "name": "科技 05",
+      "category": "科技",
+      "category_key": "tech",
+      "path": "backgrounds/tech-05.jpg",
+      "thumb": "backgrounds/thumbs/tech-05.jpg",
+      "source": "微客AI 程序化自产（generate_backgrounds.py）"
+    },
+    {
+      "id": "tech-06",
+      "name": "科技 06",
+      "category": "科技",
+      "category_key": "tech",
+      "path": "backgrounds/tech-06.jpg",
+      "thumb": "backgrounds/thumbs/tech-06.jpg",
+      "source": "微客AI 程序化自产（generate_backgrounds.py）"
+    },
+    {
+      "id": "warm-01",
+      "name": "暖色 01",
+      "category": "暖色",
+      "category_key": "warm",
+      "path": "backgrounds/warm-01.jpg",
+      "thumb": "backgrounds/thumbs/warm-01.jpg",
+      "source": "微客AI 程序化自产（generate_backgrounds.py）"
+    },
+    {
+      "id": "warm-02",
+      "name": "暖色 02",
+      "category": "暖色",
+      "category_key": "warm",
+      "path": "backgrounds/warm-02.jpg",
+      "thumb": "backgrounds/thumbs/warm-02.jpg",
+      "source": "微客AI 程序化自产（generate_backgrounds.py）"
+    },
+    {
+      "id": "warm-03",
+      "name": "暖色 03",
+      "category": "暖色",
+      "category_key": "warm",
+      "path": "backgrounds/warm-03.jpg",
+      "thumb": "backgrounds/thumbs/warm-03.jpg",
+      "source": "微客AI 程序化自产（generate_backgrounds.py）"
+    },
+    {
+      "id": "warm-04",
+      "name": "暖色 04",
+      "category": "暖色",
+      "category_key": "warm",
+      "path": "backgrounds/warm-04.jpg",
+      "thumb": "backgrounds/thumbs/warm-04.jpg",
+      "source": "微客AI 程序化自产（generate_backgrounds.py）"
+    },
+    {
+      "id": "warm-05",
+      "name": "暖色 05",
+      "category": "暖色",
+      "category_key": "warm",
+      "path": "backgrounds/warm-05.jpg",
+      "thumb": "backgrounds/thumbs/warm-05.jpg",
+      "source": "微客AI 程序化自产（generate_backgrounds.py）"
+    },
+    {
+      "id": "warm-06",
+      "name": "暖色 06",
+      "category": "暖色",
+      "category_key": "warm",
+      "path": "backgrounds/warm-06.jpg",
+      "thumb": "backgrounds/thumbs/warm-06.jpg",
+      "source": "微客AI 程序化自产（generate_backgrounds.py）"
+    },
+    {
+      "id": "nature-01",
+      "name": "自然 01",
+      "category": "自然",
+      "category_key": "nature",
+      "path": "backgrounds/nature-01.jpg",
+      "thumb": "backgrounds/thumbs/nature-01.jpg",
+      "source": "微客AI 程序化自产（generate_backgrounds.py）"
+    },
+    {
+      "id": "nature-02",
+      "name": "自然 02",
+      "category": "自然",
+      "category_key": "nature",
+      "path": "backgrounds/nature-02.jpg",
+      "thumb": "backgrounds/thumbs/nature-02.jpg",
+      "source": "微客AI 程序化自产（generate_backgrounds.py）"
+    },
+    {
+      "id": "nature-03",
+      "name": "自然 03",
+      "category": "自然",
+      "category_key": "nature",
+      "path": "backgrounds/nature-03.jpg",
+      "thumb": "backgrounds/thumbs/nature-03.jpg",
+      "source": "微客AI 程序化自产（generate_backgrounds.py）"
+    },
+    {
+      "id": "nature-04",
+      "name": "自然 04",
+      "category": "自然",
+      "category_key": "nature",
+      "path": "backgrounds/nature-04.jpg",
+      "thumb": "backgrounds/thumbs/nature-04.jpg",
+      "source": "微客AI 程序化自产（generate_backgrounds.py）"
+    },
+    {
+      "id": "nature-05",
+      "name": "自然 05",
+      "category": "自然",
+      "category_key": "nature",
+      "path": "backgrounds/nature-05.jpg",
+      "thumb": "backgrounds/thumbs/nature-05.jpg",
+      "source": "微客AI 程序化自产（generate_backgrounds.py）"
+    },
+    {
+      "id": "nature-06",
+      "name": "自然 06",
+      "category": "自然",
+      "category_key": "nature",
+      "path": "backgrounds/nature-06.jpg",
+      "thumb": "backgrounds/thumbs/nature-06.jpg",
+      "source": "微客AI 程序化自产（generate_backgrounds.py）"
+    },
+    {
+      "id": "business-01",
+      "name": "商务 01",
+      "category": "商务",
+      "category_key": "business",
+      "path": "backgrounds/business-01.jpg",
+      "thumb": "backgrounds/thumbs/business-01.jpg",
+      "source": "微客AI 程序化自产（generate_backgrounds.py）"
+    },
+    {
+      "id": "business-02",
+      "name": "商务 02",
+      "category": "商务",
+      "category_key": "business",
+      "path": "backgrounds/business-02.jpg",
+      "thumb": "backgrounds/thumbs/business-02.jpg",
+      "source": "微客AI 程序化自产（generate_backgrounds.py）"
+    },
+    {
+      "id": "business-03",
+      "name": "商务 03",
+      "category": "商务",
+      "category_key": "business",
+      "path": "backgrounds/business-03.jpg",
+      "thumb": "backgrounds/thumbs/business-03.jpg",
+      "source": "微客AI 程序化自产（generate_backgrounds.py）"
+    },
+    {
+      "id": "business-04",
+      "name": "商务 04",
+      "category": "商务",
+      "category_key": "business",
+      "path": "backgrounds/business-04.jpg",
+      "thumb": "backgrounds/thumbs/business-04.jpg",
+      "source": "微客AI 程序化自产（generate_backgrounds.py）"
+    },
+    {
+      "id": "business-05",
+      "name": "商务 05",
+      "category": "商务",
+      "category_key": "business",
+      "path": "backgrounds/business-05.jpg",
+      "thumb": "backgrounds/thumbs/business-05.jpg",
+      "source": "微客AI 程序化自产（generate_backgrounds.py）"
+    },
+    {
+      "id": "business-06",
+      "name": "商务 06",
+      "category": "商务",
+      "category_key": "business",
+      "path": "backgrounds/business-06.jpg",
+      "thumb": "backgrounds/thumbs/business-06.jpg",
+      "source": "微客AI 程序化自产（generate_backgrounds.py）"
+    },
+    {
+      "id": "gradient-01",
+      "name": "纯色渐变 01",
+      "category": "纯色渐变",
+      "category_key": "gradient",
+      "path": "backgrounds/gradient-01.jpg",
+      "thumb": "backgrounds/thumbs/gradient-01.jpg",
+      "source": "微客AI 程序化自产（generate_backgrounds.py）"
+    },
+    {
+      "id": "gradient-02",
+      "name": "纯色渐变 02",
+      "category": "纯色渐变",
+      "category_key": "gradient",
+      "path": "backgrounds/gradient-02.jpg",
+      "thumb": "backgrounds/thumbs/gradient-02.jpg",
+      "source": "微客AI 程序化自产（generate_backgrounds.py）"
+    },
+    {
+      "id": "gradient-03",
+      "name": "纯色渐变 03",
+      "category": "纯色渐变",
+      "category_key": "gradient",
+      "path": "backgrounds/gradient-03.jpg",
+      "thumb": "backgrounds/thumbs/gradient-03.jpg",
+      "source": "微客AI 程序化自产（generate_backgrounds.py）"
+    },
+    {
+      "id": "gradient-04",
+      "name": "纯色渐变 04",
+      "category": "纯色渐变",
+      "category_key": "gradient",
+      "path": "backgrounds/gradient-04.jpg",
+      "thumb": "backgrounds/thumbs/gradient-04.jpg",
+      "source": "微客AI 程序化自产（generate_backgrounds.py）"
+    },
+    {
+      "id": "gradient-05",
+      "name": "纯色渐变 05",
+      "category": "纯色渐变",
+      "category_key": "gradient",
+      "path": "backgrounds/gradient-05.jpg",
+      "thumb": "backgrounds/thumbs/gradient-05.jpg",
+      "source": "微客AI 程序化自产（generate_backgrounds.py）"
+    },
+    {
+      "id": "gradient-06",
+      "name": "纯色渐变 06",
+      "category": "纯色渐变",
+      "category_key": "gradient",
+      "path": "backgrounds/gradient-06.jpg",
+      "thumb": "backgrounds/thumbs/gradient-06.jpg",
+      "source": "微客AI 程序化自产（generate_backgrounds.py）"
+    },
+    {
+      "id": "glass-slate",
+      "name": "glass-slate",
+      "category": "既有自产",
+      "category_key": "legacy",
+      "path": "backgrounds/glass-slate.png",
+      "thumb": "backgrounds/thumbs/glass-slate.jpg",
+      "source": "微客AI 自产（既有资产）"
+    },
+    {
+      "id": "ink-forest",
+      "name": "ink-forest",
+      "category": "既有自产",
+      "category_key": "legacy",
+      "path": "backgrounds/ink-forest.png",
+      "thumb": "backgrounds/thumbs/ink-forest.jpg",
+      "source": "微客AI 自产（既有资产）"
+    },
+    {
+      "id": "silk-rose",
+      "name": "silk-rose",
+      "category": "既有自产",
+      "category_key": "legacy",
+      "path": "backgrounds/silk-rose.png",
+      "thumb": "backgrounds/thumbs/silk-rose.jpg",
+      "source": "微客AI 自产（既有资产）"
+    },
+    {
+      "id": "stone-warm",
+      "name": "stone-warm",
+      "category": "既有自产",
+      "category_key": "legacy",
+      "path": "backgrounds/stone-warm.png",
+      "thumb": "backgrounds/thumbs/stone-warm.jpg",
+      "source": "微客AI 自产（既有资产）"
+    }
+  ]
+}

@@ -1,0 +1,386 @@
+[
+  {
+    "id": "zf_001",
+    "gender": "female",
+    "rate": 4.06,
+    "sample": "zf_001_sample.wav"
+  },
+  {
+    "id": "zf_002",
+    "gender": "female",
+    "rate": 3.77,
+    "sample": "zf_002_sample.wav"
+  },
+  {
+    "id": "zf_003",
+    "gender": "female",
+    "rate": 3.62,
+    "sample": "zf_003_sample.wav"
+  },
+  {
+    "id": "zf_004",
+    "gender": "female",
+    "rate": 3.73,
+    "sample": "zf_004_sample.wav"
+  },
+  {
+    "id": "zf_005",
+    "gender": "female",
+    "rate": 3.65,
+    "sample": "zf_005_sample.wav"
+  },
+  {
+    "id": "zf_006",
+    "gender": "female",
+    "rate": 3.7,
+    "sample": "zf_006_sample.wav"
+  },
+  {
+    "id": "zf_007",
+    "gender": "female",
+    "rate": 3.7,
+    "sample": "zf_007_sample.wav"
+  },
+  {
+    "id": "zf_008",
+    "gender": "female",
+    "rate": 3.59,
+    "sample": "zf_008_sample.wav"
+  },
+  {
+    "id": "zf_017",
+    "gender": "female",
+    "rate": 3.74,
+    "sample": "zf_017_sample.wav"
+  },
+  {
+    "id": "zf_018",
+    "gender": "female",
+    "rate": 3.37,
+    "sample": "zf_018_sample.wav"
+  },
+  {
+    "id": "zf_019",
+    "gender": "female",
+    "rate": 3.38,
+    "sample": "zf_019_sample.wav"
+  },
+  {
+    "id": "zf_021",
+    "gender": "female",
+    "rate": 4.09,
+    "sample": "zf_021_sample.wav"
+  },
+  {
+    "id": "zf_022",
+    "gender": "female",
+    "rate": 3.31,
+    "sample": "zf_022_sample.wav"
+  },
+  {
+    "id": "zf_023",
+    "gender": "female",
+    "rate": 3.89,
+    "sample": "zf_023_sample.wav"
+  },
+  {
+    "id": "zf_024",
+    "gender": "female",
+    "rate": 3.49,
+    "sample": "zf_024_sample.wav"
+  },
+  {
+    "id": "zf_026",
+    "gender": "female",
+    "rate": 3.8,
+    "sample": "zf_026_sample.wav"
+  },
+  {
+    "id": "zf_027",
+    "gender": "female",
+    "rate": 3.95,
+    "sample": "zf_027_sample.wav"
+  },
+  {
+    "id": "zf_028",
+    "gender": "female",
+    "rate": 3.72,
+    "sample": "zf_028_sample.wav"
+  },
+  {
+    "id": "zf_032",
+    "gender": "female",
+    "rate": 3.67,
+    "sample": "zf_032_sample.wav"
+  },
+  {
+    "id": "zf_036",
+    "gender": "female",
+    "rate": 3.88,
+    "sample": "zf_036_sample.wav"
+  },
+  {
+    "id": "zf_038",
+    "gender": "female",
+    "rate": 3.48,
+    "sample": "zf_038_sample.wav"
+  },
+  {
+    "id": "zf_039",
+    "gender": "female",
+    "rate": 3.44,
+    "sample": "zf_039_sample.wav"
+  },
+  {
+    "id": "zf_040",
+    "gender": "female",
+    "rate": 3.51,
+    "sample": "zf_040_sample.wav"
+  },
+  {
+    "id": "zf_042",
+    "gender": "female",
+    "rate": 3.42,
+    "sample": "zf_042_sample.wav"
+  },
+  {
+    "id": "zf_043",
+    "gender": "female",
+    "rate": 3.58,
+    "sample": "zf_043_sample.wav"
+  },
+  {
+    "id": "zf_044",
+    "gender": "female",
+    "rate": 3.69,
+    "sample": "zf_044_sample.wav"
+  },
+  {
+    "id": "zf_046",
+    "gender": "female",
+    "rate": 3.37,
+    "sample": "zf_046_sample.wav"
+  },
+  {
+    "id": "zf_047",
+    "gender": "female",
+    "rate": 3.79,
+    "sample": "zf_047_sample.wav"
+  },
+  {
+    "id": "zf_048",
+    "gender": "female",
+    "rate": 3.0,
+    "sample": "zf_048_sample.wav"
+  },
+  {
+    "id": "zf_049",
+    "gender": "female",
+    "rate": 3.3,
+    "sample": "zf_049_sample.wav"
+  },
+  {
+    "id": "zf_051",
+    "gender": "female",
+    "rate": 3.29,
+    "sample": "zf_051_sample.wav"
+  },
+  {
+    "id": "zf_059",
+    "gender": "female",
+    "rate": 3.79,
+    "sample": "zf_059_sample.wav"
+  },
+  {
+    "id": "zf_060",
+    "gender": "female",
+    "rate": 3.38,
+    "sample": "zf_060_sample.wav"
+  },
+  {
+    "id": "zf_067",
+    "gender": "female",
+    "rate": 3.67,
+    "sample": "zf_067_sample.wav"
+  },
+  {
+    "id": "zf_070",
+    "gender": "female",
+    "rate": 3.37,
+    "sample": "zf_070_sample.wav"
+  },
+  {
+    "id": "zf_071",
+    "gender": "female",
+    "rate": 3.47,
+    "sample": "zf_071_sample.wav"
+  },
+  {
+    "id": "zf_072",
+    "gender": "female",
+    "rate": 3.66,
+    "sample": "zf_072_sample.wav"
+  },
+  {
+    "id": "zf_073",
+    "gender": "female",
+    "rate": 3.47,
+    "sample": "zf_073_sample.wav"
+  },
+  {
+    "id": "zf_074",
+    "gender": "female",
+    "rate": 3.55,
+    "sample": "zf_074_sample.wav"
+  },
+  {
+    "id": "zf_075",
+    "gender": "female",
+    "rate": 3.17,
+    "sample": "zf_075_sample.wav"
+  },
+  {
+    "id": "zf_076",
+    "gender": "female",
+    "rate": 3.55,
+    "sample": "zf_076_sample.wav"
+  },
+  {
+    "id": "zf_077",
+    "gender": "female",
+    "rate": 3.72,
+    "sample": "zf_077_sample.wav"
+  },
+  {
+    "id": "zf_078",
+    "gender": "female",
+    "rate": 3.32,
+    "sample": "zf_078_sample.wav"
+  },
+  {
+    "id": "zf_079",
+    "gender": "female",
+    "rate": 3.43,
+    "sample": "zf_079_sample.wav"
+  },
+  {
+    "id": "zf_083",
+    "gender": "female",
+    "rate": 3.65,
+    "sample": "zf_083_sample.wav"
+  },
+  {
+    "id": "zf_084",
+    "gender": "female",
+    "rate": 3.35,
+    "sample": "zf_084_sample.wav"
+  },
+  {
+    "id": "zf_085",
+    "gender": "female",
+    "rate": 3.17,
+    "sample": "zf_085_sample.wav"
+  },
+  {
+    "id": "zf_086",
+    "gender": "female",
+    "rate": 3.64,
+    "sample": "zf_086_sample.wav"
+  },
+  {
+    "id": "zf_087",
+    "gender": "female",
+    "rate": 3.24,
+    "sample": "zf_087_sample.wav"
+  },
+  {
+    "id": "zf_088",
+    "gender": "female",
+    "rate": 4.3,
+    "sample": "zf_088_sample.wav"
+  },
+  {
+    "id": "zf_090",
+    "gender": "female",
+    "rate": 3.34,
+    "sample": "zf_090_sample.wav"
+  },
+  {
+    "id": "zf_092",
+    "gender": "female",
+    "rate": 3.8,
+    "sample": "zf_092_sample.wav"
+  },
+  {
+    "id": "zf_093",
+    "gender": "female",
+    "rate": 3.62,
+    "sample": "zf_093_sample.wav"
+  },
+  {
+    "id": "zf_094",
+    "gender": "female",
+    "rate": 3.37,
+    "sample": "zf_094_sample.wav"
+  },
+  {
+    "id": "zf_099",
+    "gender": "female",
+    "rate": 3.59,
+    "sample": "zf_099_sample.wav"
+  },
+  {
+    "id": "zm_009",
+    "gender": "male",
+    "rate": 4.08,
+    "sample": "zm_009_sample.wav"
+  },
+  {
+    "id": "zm_010",
+    "gender": "male",
+    "rate": 4.08,
+    "sample": "zm_010_sample.wav"
+  },
+  {
+    "id": "zm_011",
+    "gender": "male",
+    "rate": 4.03,
+    "sample": "zm_011_sample.wav"
+  },
+  {
+    "id": "zm_012",
+    "gender": "male",
+    "rate": 3.95,
+    "sample": "zm_012_sample.wav"
+  },
+  {
+    "id": "zm_013",
+    "gender": "male",
+    "rate": 4.19,
+    "sample": "zm_013_sample.wav"
+  },
+  {
+    "id": "zm_014",
+    "gender": "male",
+    "rate": 3.66,
+    "sample": "zm_014_sample.wav"
+  },
+  {
+    "id": "zm_015",
+    "gender": "male",
+    "rate": 3.9,
+    "sample": "zm_015_sample.wav"
+  },
+  {
+    "id": "zm_016",
+    "gender": "male",
+    "rate": 3.68,
+    "sample": "zm_016_sample.wav"
+  },
+  {
+    "id": "zm_020",
+    "gender": "male",
+    "rate": 2.93,
+    "sample": "zm_020_sample.wav"
+  }
+]

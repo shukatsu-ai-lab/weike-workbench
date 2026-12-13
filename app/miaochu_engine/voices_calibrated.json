@@ -1,0 +1,106 @@
+{
+  "warm-hostess": {
+    "name": "深夜电台姐",
+    "desc": "温柔有温度，适合讲心事、慢下来的话题",
+    "use": "情感、随笔、治愈向内容",
+    "instructions": "一位温柔的女性，声音柔和有温度，语速偏慢，像深夜电台主播在轻声讲述，句末有轻柔的气息。",
+    "rate": 4.38,
+    "sample": "warm-hostess_sample.wav"
+  },
+  "lively-girl": {
+    "name": "元气带货妹",
+    "desc": "明亮有冲劲，节奏快，促销带货最合适",
+    "use": "带货种草、活动、促销",
+    "instructions": "一位年轻女性，声音明亮活泼，语速略快，有亲和力，适合促销和带货场景，吐字利落。",
+    "rate": 5.41,
+    "sample": "lively-girl_sample.wav"
+  },
+  "sassy-girl": {
+    "name": "有主见女生",
+    "desc": "语气带点俏皮和不屑，适合吐槽和观点类",
+    "use": "吐槽、观点、种草",
+    "instructions": "一位二十五岁左右的女性，语气带一点俏皮和不以为然，节奏轻快，像在跟朋友吐槽一件事。",
+    "rate": 5.33,
+    "sample": "sassy-girl_sample.wav"
+  },
+  "elegant-woman": {
+    "name": "知性姐姐",
+    "desc": "沉稳有涵养，讲道理讲得让人服气",
+    "use": "知识口播、女性向职场内容",
+    "instructions": "一位三十五岁左右的女性，语气知性沉稳，条理清晰，像在做一场从容的分享，语速中等偏慢。",
+    "rate": 4.74,
+    "sample": "elegant-woman_sample.wav"
+  },
+  "news-anchor-female": {
+    "name": "新闻播报员",
+    "desc": "字正腔圆，情绪中性，适合通知公告",
+    "use": "促销播报、公告、快讯",
+    "instructions": "一位专业的新闻播报员，咬字标准清晰，语速均匀，情绪平稳中性，句读分明。",
+    "rate": 5.91,
+    "sample": "news-anchor-female_sample.wav"
+  },
+  "narrator-man": {
+    "name": "纪录旁白",
+    "desc": "沉稳厚重讲故事，像纪录片",
+    "use": "故事、品牌故事、历史类",
+    "instructions": "一位四十五岁左右的男性，声音浑厚有故事感，语速慢而稳，像纪录片旁白在讲述一段经历。",
+    "rate": 5.3,
+    "sample": "narrator-man_sample.wav"
+  },
+  "young-startup": {
+    "name": "创业者小陈",
+    "desc": "真实带点理想主义，适合创业与私域",
+    "use": "创业、私域、经验复盘",
+    "instructions": "一位二十九岁左右的男性，语调真实自然，带一点理想主义的语气，像在跟同行分享自己的经验。",
+    "rate": 5.49,
+    "sample": "young-startup_sample.wav"
+  },
+  "storyteller-female": {
+    "name": "讲故事的女声",
+    "desc": "有画面感，句间有停顿，适合案例",
+    "use": "案例复盘、门店故事、经验",
+    "instructions": "一位三十岁左右的女性，叙事感强，句与句之间留有停顿，像在讲一个真实发生过的小故事。",
+    "rate": 4.62,
+    "sample": "storyteller-female_sample.wav"
+  },
+  "double-energy": {
+    "name": "促销快嘴",
+    "desc": "语速明显偏快，适合限时活动",
+    "use": "限时促销、闪购、直播预告",
+    "instructions": "一位年轻女性，语速明显偏快，节奏紧凑，吐字利落有力，像在喊限时活动。",
+    "rate": 5.45,
+    "sample": "double-energy_sample.wav"
+  },
+  "calm-mentor": {
+    "name": "从容导师",
+    "desc": "不急不慢，适合干货和长内容",
+    "use": "长内容、干货、60 秒以上",
+    "instructions": "一位四十五岁左右的男性，语气从容不急，讲解时懂得留白给人思考时间，声音清晰扎实。",
+    "rate": 5.57,
+    "sample": "calm-mentor_sample.wav"
+  },
+  "gentle-girl": {
+    "name": "轻柔少女",
+    "desc": "音量偏轻，气声多，适合安静氛围",
+    "use": "助眠、轻叙事、氛围向",
+    "instructions": "一位二十岁左右的女性，音量偏轻，带一点气声，语速舒缓，语气轻柔内敛。",
+    "rate": 4.46,
+    "sample": "gentle-girl_sample.wav"
+  },
+  "gruff-uncle": {
+    "name": "老炮大叔",
+    "desc": "有点沙哑的质感，讲经历很有说服力",
+    "use": "经验、老店故事、行业老炮",
+    "instructions": "一位五十五岁左右的男性，声音略带沙哑质感，语速从容，讲经历时不紧不慢很有底气。",
+    "rate": 5.05,
+    "sample": "gruff-uncle_sample.wav"
+  },
+  "bright-lady": {
+    "name": "干练女强人",
+    "desc": "干脆利落，适合职场和效率",
+    "use": "职场、效率、管理、工具",
+    "instructions": "一位三十三岁左右的女性，语气干脆利落不拖沓，逻辑感强，语速偏快，适合职场效率类内容。",
+    "rate": 5.22,
+    "sample": "bright-lady_sample.wav"
+  }
+}

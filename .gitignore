@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+
+# 本机密钥与用户数据（绝不入库）
+byok.json
+relay.json
+account.json
+license.dat
+
+# 构建产物
+desktop/src-tauri/target/
+desktop/src-tauri/gen/
+dist/
+output/
+
+# 系统杂项
+.DS_Store
+Thumbs.db
+*.log
