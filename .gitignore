@@ -10,6 +10,13 @@ byok.json
 relay.json
 account.json
 license.dat
+relay-reference/.env
+relay-reference/data/
+
+# 本地大模型与音色库（~324MB，不随仓库分发）
+app/miaochu_engine/model/
+app/miaochu_engine/voices/
+app/voice/
 
 # 构建产物
 desktop/src-tauri/target/

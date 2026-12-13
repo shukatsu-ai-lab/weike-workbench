@@ -1,0 +1,19 @@
+services:
+  relay:
+    image: node:22-alpine
+    container_name: weike-relay-reference
+    working_dir: /app
+    command: node server.js
+    ports:
+      - "127.0.0.1:8787:8787"   # 只绑本机回环；公网部署请自行加反代 + HTTPS + 限流
+    env_file:
+      - .env
+    environment:
+      - PORT=8787
+    volumes:
+      - ./server.js:/app/server.js:ro
+      - relay-data:/app/data
+    restart: unless-stopped
+
+volumes:
+  relay-data:

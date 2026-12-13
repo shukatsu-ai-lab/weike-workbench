@@ -3,6 +3,11 @@
 > 一句话生成可发布的短视频：AI 文案 → 配音 → 渲染 → 字幕/封面/质检，全流程桌面端完成。
 > AGPL-3.0 开源 · Windows · 自带密钥（BYOK）直连官方 API，或本地纯离线出片。
 
+![界面与成片效果](docs/screenshots.png)
+
+▶ **[25 秒实机 demo（docs/demo.mp4）](docs/demo.mp4)** —— 手写 7 句脚本 + Kokoro 本地配音 + 励志配乐，纯图文模式 0.2x 计量，全程离线出片：
+数字滚轮、打字机、对比卡、盖章、撒花动效版式与 whoosh/impact/ding 音效轨均为引擎实时渲染。
+
 ## 这是什么
 
 自媒体内容生产工具：给它一个主题，它产出一条**可直接发布**的竖版/横版短视频 + 封面 + 发布文案。
@@ -31,7 +36,7 @@ cargo build --release                  # Rust + Tauri 2，产物 WeikeWorkbench.
 首次使用在 **设置 → AI 服务模式** 里：
 
 - **社区版 · 自带密钥（默认推荐）**：填入你的 [DeepSeek](https://platform.deepseek.com) API key（文案必需）；选填 [DashScope](https://bailian.console.aliyun.com) key（云端配音）。key 只存本机 `byok.json`，不经过任何第三方服务器。不填 DashScope 时配音自动走本机 Kokoro（完全离线）。
-- **托管模式（可选）**：自建中转服务（协议见 `relay_client.py` 各端点注释），零配置计费/克隆音色等运营能力。
+- **托管模式（可选）**：自建中转服务。仓库附带 [relay-reference/](relay-reference/)——零依赖 Node 参考实现（docker-compose 一键起），覆盖注册/余额/文案/配音/冻结结算全套协议，见 [relay-reference/README.md](relay-reference/README.md)。
 
 **纯离线出片**：不填任何 key 也能用 —— 自己写文案 + Kokoro 本地配音，全流程不联网。
 
@@ -65,7 +70,21 @@ desktop/                # Tauri 2 (Rust) 桌面壳
     history.rs          # SQLite 草稿箱/历史
     publish.rs          # 一键复制+五平台创作页直达
 music/                  # 曲库采集脚本（bgm_fetch.py）
+relay-reference/        # 自建中转参考实现（零依赖 Node + docker-compose，协议演示非生产）
+docs/                   # README 截图与 demo 视频
 ```
+
+## 离线模型与音色库（不随仓库分发）
+
+本机 Kokoro 配音需要下载模型与音色库（约 324MB，**不入仓库**，路径已被 .gitignore 忽略）：
+
+```
+app/miaochu_engine/model/    # kokoro.onnx + voices.bin（Hugging Face kokoro-82M）
+app/miaochu_engine/voices/   # 64 音色 .pt 声纹
+app/voice/                   # 克隆音色声纹缓存（运行时生成）
+```
+
+首次运行引擎会引导补齐；字体/音效/背景等小资产（assets/）随仓库分发。
 
 ## 安全与隐私设计
 
@@ -85,7 +104,7 @@ music/                  # 曲库采集脚本（bgm_fetch.py）
 - [ ] macOS / Linux 壳
 - [ ] 模板市场（社区共建）
 - [ ] 英文 UI 与多语种配音
-- [ ] 自建中转服务参考实现（docker-compose 一键起）
+- [x] 自建中转服务参考实现（[relay-reference/](relay-reference/)，docker-compose 一键起）
 
 ---
 
