@@ -1,0 +1,12 @@
+{
+  "name": "weike-workbench-mcp",
+  "version": "0.1.0",
+  "description": "MCP server for Weike AI self-media workbench (local worker)",
+  "main": "server.js",
+  "bin": { "weike-workbench-mcp": "server.js" },
+  "scripts": { "start": "node server.js" },
+  "engines": { "node": ">=18" },
+  "license": "AGPL-3.0-only",
+  "private": false,
+  "keywords": ["mcp", "weike", "ai-video", "self-media"]
+}
